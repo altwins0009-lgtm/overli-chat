@@ -178,6 +178,31 @@ export function MessageArea({ channel, dmUser, isDM = false }: MessageAreaProps)
     );
   }
 
+  if (channel?.type === "voice") {
+    return (
+      <div className="flex-1 flex flex-col bg-background">
+        <div className="h-12 px-4 flex items-center gap-2 border-b border-border flex-shrink-0">
+          <Hash className="w-5 h-5 text-muted-foreground" />
+          <span className="font-semibold">{channel?.name}</span>
+        </div>
+        <div className="flex-1 flex items-center justify-center">
+          <div className="text-center space-y-4 max-w-md">
+            <div className="w-24 h-24 rounded-full bg-primary/20 flex items-center justify-center mx-auto">
+              <Hash className="w-12 h-12 text-primary" />
+            </div>
+            <h2 className="text-2xl font-bold">{channel?.name}</h2>
+            <p className="text-muted-foreground">
+              Voice channel - Join with other members to chat via voice and video
+            </p>
+            <Button size="lg" className="gap-2">
+              Join Voice
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const formatDateHeader = (dateStr: string) => {
     const date = new Date(dateStr);
     if (isToday(date)) return "Today";
@@ -347,6 +372,28 @@ export function MessageArea({ channel, dmUser, isDM = false }: MessageAreaProps)
   );
 }
 
+function MessageContent({ content, className }: { content: string; className?: string }) {
+  const parts = content.split(/(@\w+)/g);
+  
+  return (
+    <p className={cn("text-foreground break-words whitespace-pre-wrap", className)}>
+      {parts.map((part, index) => {
+        if (part.startsWith("@")) {
+          return (
+            <span 
+              key={index}
+              className="bg-primary/20 text-primary rounded px-1 hover:bg-primary/30 cursor-pointer"
+            >
+              {part}
+            </span>
+          );
+        }
+        return part;
+      })}
+    </p>
+  );
+}
+
 function MessageItem({ 
   message, 
   showHeader,
@@ -399,7 +446,7 @@ function MessageItem({
                 <span className="text-xs text-muted-foreground">(edited)</span>
               )}
             </div>
-            <p className="text-foreground break-words whitespace-pre-wrap">{message.content}</p>
+            <MessageContent content={message.content} />
           </div>
         </div>
       ) : (
@@ -407,7 +454,7 @@ function MessageItem({
           <span className="w-10 text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity text-right flex-shrink-0 pt-1">
             {format(new Date(message.createdAt!), "h:mm")}
           </span>
-          <p className="text-foreground break-words whitespace-pre-wrap flex-1">{message.content}</p>
+          <MessageContent content={message.content} className="flex-1" />
         </div>
       )}
 

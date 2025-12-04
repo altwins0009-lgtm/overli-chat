@@ -91,7 +91,7 @@ export const channels = pgTable("channels", {
   serverId: varchar("server_id").references(() => servers.id).notNull(),
   categoryId: varchar("category_id").references(() => categories.id),
   name: text("name").notNull(),
-  type: text("type").default("text"), // text, voice
+  type: text("type").default("text"), // text, voice, announcement, rules
   topic: text("topic"),
   position: integer("position").default(0),
   isPrivate: boolean("is_private").default(false),

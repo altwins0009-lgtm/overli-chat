@@ -62,6 +62,22 @@ async function seedOwnerAccount() {
     await storage.updateUser(existingOwner.id, { isOwner: true, hasNitro: true });
     console.log("Owner account flags updated");
   }
+
+  // Seed official Overli account for announcements
+  const existingOverli = await storage.getUserByUsername("Overli");
+  if (!existingOverli) {
+    const hashedPassword = await hashPassword("overli-official-2024");
+    await storage.createUser({
+      username: "Overli",
+      displayName: "Overli",
+      password: hashedPassword,
+      isOwner: true,
+      hasNitro: true,
+      customStatus: "Official Overli Account",
+      aboutMe: "Official Overli account for announcements and updates."
+    });
+    console.log("Official Overli account created successfully");
+  }
 }
 
 export async function registerRoutes(

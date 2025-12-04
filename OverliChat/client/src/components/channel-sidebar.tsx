@@ -11,7 +11,9 @@ import {
   Settings,
   Crown,
   Sparkles,
-  UserPlus
+  UserPlus,
+  Megaphone,
+  ScrollText
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth";
@@ -241,7 +243,20 @@ function ChannelItem({
   isSelected: boolean; 
   onClick: () => void;
 }) {
-  const Icon = channel.type === "voice" ? Volume2 : Hash;
+  const getChannelIcon = () => {
+    switch (channel.type) {
+      case "voice":
+        return Volume2;
+      case "announcement":
+        return Megaphone;
+      case "rules":
+        return ScrollText;
+      default:
+        return Hash;
+    }
+  };
+  
+  const Icon = getChannelIcon();
 
   return (
     <Button

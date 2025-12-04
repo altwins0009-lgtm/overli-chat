@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
-import { Hash, Volume2, Loader2, Lock } from "lucide-react";
+import { Hash, Volume2, Loader2, Lock, Megaphone, ScrollText } from "lucide-react";
 
 interface CreateChannelDialogProps {
   open: boolean;
@@ -31,7 +31,7 @@ export function CreateChannelDialog({
 }: CreateChannelDialogProps) {
   const { toast } = useToast();
   const [name, setName] = useState("");
-  const [type, setType] = useState<"text" | "voice">("text");
+  const [type, setType] = useState<"text" | "voice" | "announcement" | "rules">("text");
   const [isPrivate, setIsPrivate] = useState(false);
 
   const createChannelMutation = useMutation({
@@ -87,7 +87,7 @@ export function CreateChannelDialog({
           {/* Channel type */}
           <div className="space-y-3">
             <Label>Channel Type</Label>
-            <RadioGroup value={type} onValueChange={(v) => setType(v as "text" | "voice")}>
+            <RadioGroup value={type} onValueChange={(v) => setType(v as "text" | "voice" | "announcement" | "rules")}>
               <div className="flex items-center space-x-3 p-3 rounded-lg bg-accent/50 hover:bg-accent cursor-pointer">
                 <RadioGroupItem value="text" id="text" />
                 <Hash className="w-5 h-5 text-muted-foreground" />
@@ -108,6 +108,26 @@ export function CreateChannelDialog({
                   </p>
                 </div>
               </div>
+              <div className="flex items-center space-x-3 p-3 rounded-lg bg-accent/50 hover:bg-accent cursor-pointer">
+                <RadioGroupItem value="announcement" id="announcement" />
+                <Megaphone className="w-5 h-5 text-muted-foreground" />
+                <div className="flex-1">
+                  <Label htmlFor="announcement" className="cursor-pointer font-medium">Announcement</Label>
+                  <p className="text-xs text-muted-foreground">
+                    Post important updates (admin only)
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center space-x-3 p-3 rounded-lg bg-accent/50 hover:bg-accent cursor-pointer">
+                <RadioGroupItem value="rules" id="rules" />
+                <ScrollText className="w-5 h-5 text-muted-foreground" />
+                <div className="flex-1">
+                  <Label htmlFor="rules" className="cursor-pointer font-medium">Rules</Label>
+                  <p className="text-xs text-muted-foreground">
+                    Display server rules and guidelines
+                  </p>
+                </div>
+              </div>
             </RadioGroup>
           </div>
 
@@ -115,10 +135,17 @@ export function CreateChannelDialog({
           <div className="space-y-2">
             <Label htmlFor="channelName">Channel Name</Label>
             <div className="relative">
-              {type === "text" ? (
+              {type === "text" && (
                 <Hash className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              ) : (
+              )}
+              {type === "voice" && (
                 <Volume2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              )}
+              {type === "announcement" && (
+                <Megaphone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              )}
+              {type === "rules" && (
+                <ScrollText className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               )}
               <Input
                 id="channelName"
