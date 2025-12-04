@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { queryClient, apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/hooks/use-toast";
 import { 
   Search, 
   Users, 
@@ -12,7 +14,8 @@ import {
   MessageCircle,
   Crown,
   Sparkles,
-  X
+  X,
+  Check
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth";
@@ -293,6 +296,35 @@ function FriendsList({
   onAddFriend: () => void;
   onStartDM: (userId: string) => void;
 }) {
+  const { toast } = useToast();
+  const { user } = useAuth();
+
+  const acceptFriendMutation = useMutation({
+    mutationFn: async (friendId: string) => {
+      return apiRequest("PATCH", `/api/friends/${friendId}`, { status: "accepted" });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/friends"] });
+      toast({ title: "Friend request accepted!" });
+    },
+    onError: () => {
+      toast({ title: "Failed to accept friend request", variant: "destructive" });
+    },
+  });
+
+  const declineFriendMutation = useMutation({
+    mutationFn: async (friendId: string) => {
+      return apiRequest("DELETE", `/api/friends/${friendId}`, {});
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/friends"] });
+      toast({ title: "Friend request declined" });
+    },
+    onError: () => {
+      toast({ title: "Failed to decline friend request", variant: "destructive" });
+    },
+  });
+
   if (isLoading) {
     return (
       <div className="space-y-2">
@@ -305,6 +337,9 @@ function FriendsList({
       </div>
     );
   }
+
+  const incomingRequests = pendingRequests.filter(r => r.friendId === user?.id);
+  const outgoingRequests = pendingRequests.filter(r => r.userId === user?.id);
 
   return (
     <div className="space-y-4">
@@ -319,17 +354,38 @@ function FriendsList({
         Add Friend
       </Button>
 
-      {/* Pending requests */}
-      {pendingRequests.length > 0 && (
+      {/* Incoming friend requests */}
+      {incomingRequests.length > 0 && (
         <div className="space-y-1">
           <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide px-2">
-            Pending — {pendingRequests.length}
+            Incoming Requests — {incomingRequests.length}
           </h3>
-          {pendingRequests.map(request => (
+          {incomingRequests.map(request => (
             <FriendItem 
               key={request.id} 
               friend={request}
               isPending
+              isIncoming
+              onAccept={() => acceptFriendMutation.mutate(request.id)}
+              onDecline={() => declineFriendMutation.mutate(request.id)}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Outgoing requests */}
+      {outgoingRequests.length > 0 && (
+        <div className="space-y-1">
+          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide px-2">
+            Outgoing Requests — {outgoingRequests.length}
+          </h3>
+          {outgoingRequests.map(request => (
+            <FriendItem 
+              key={request.id} 
+              friend={request}
+              isPending
+              isIncoming={false}
+              onDecline={() => declineFriendMutation.mutate(request.id)}
             />
           ))}
         </div>
@@ -367,14 +423,20 @@ function FriendsList({
 function FriendItem({ 
   friend,
   isPending = false,
-  onMessage
+  isIncoming = false,
+  onMessage,
+  onAccept,
+  onDecline
 }: { 
   friend: FriendWithUser;
   isPending?: boolean;
+  isIncoming?: boolean;
   onMessage?: () => void;
+  onAccept?: () => void;
+  onDecline?: () => void;
 }) {
-  const user = friend.user;
-  if (!user) return null;
+  const friendUser = friend.user;
+  if (!friendUser) return null;
 
   const statusColors = {
     online: "bg-status-online",
@@ -383,15 +445,15 @@ function FriendItem({
     offline: "bg-status-offline",
   };
 
-  const status = (user.status || "offline") as keyof typeof statusColors;
+  const status = (friendUser.status || "offline") as keyof typeof statusColors;
 
   return (
     <div className="flex items-center gap-3 px-2 py-2 rounded-md hover:bg-accent/50 group">
       <div className="relative flex-shrink-0">
         <Avatar className="w-8 h-8">
-          <AvatarImage src={user.avatarUrl || undefined} />
+          <AvatarImage src={friendUser.avatarUrl || undefined} />
           <AvatarFallback className="text-xs">
-            {user.displayName?.slice(0, 2).toUpperCase()}
+            {friendUser.displayName?.slice(0, 2).toUpperCase()}
           </AvatarFallback>
         </Avatar>
         <div 
@@ -405,25 +467,41 @@ function FriendItem({
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1">
           <span className="truncate text-sm font-medium">
-            {user.displayName}
+            {friendUser.displayName}
           </span>
-          {user.isOwner && (
+          {friendUser.isOwner && (
             <Crown className="w-3 h-3 text-amber-500 flex-shrink-0" />
           )}
         </div>
         <p className="text-xs text-muted-foreground">
-          {isPending ? "Pending request" : user.customStatus || ""}
+          {isPending 
+            ? (isIncoming ? "Wants to be friends" : "Request sent") 
+            : friendUser.customStatus || ""}
         </p>
       </div>
 
       {isPending ? (
         <div className="flex gap-1">
-          <Button variant="ghost" size="sm" className="h-7">
-            Accept
-          </Button>
-          <Button variant="ghost" size="sm" className="h-7 text-destructive">
-            Decline
-          </Button>
+          {isIncoming && onAccept && (
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="h-7 w-7 text-green-500 hover:text-green-400 hover:bg-green-500/10"
+              onClick={onAccept}
+            >
+              <Check className="w-4 h-4" />
+            </Button>
+          )}
+          {onDecline && (
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="h-7 w-7 text-destructive hover:text-destructive hover:bg-destructive/10"
+              onClick={onDecline}
+            >
+              <X className="w-4 h-4" />
+            </Button>
+          )}
         </div>
       ) : (
         <Button

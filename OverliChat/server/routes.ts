@@ -115,9 +115,14 @@ export async function registerRoutes(
           switch (message.type) {
             case "typing_start":
             case "typing_stop":
+              const typingUser = await storage.getUser(userId);
               broadcastToChannel(message.channelId, {
                 type: message.type,
-                data: { channelId: message.data.channelId, userId }
+                data: { 
+                  channelId: message.data.channelId, 
+                  userId,
+                  username: typingUser?.displayName || typingUser?.username || "Someone"
+                }
               }, userId);
               break;
             case "presence_update":
@@ -164,6 +169,16 @@ export async function registerRoutes(
   app.post("/api/auth/register", async (req, res) => {
     try {
       const { username, displayName, password } = req.body;
+      
+      // Validate username - Latin letters and numbers only, no spaces
+      const usernameRegex = /^[a-zA-Z0-9_]+$/;
+      if (!usernameRegex.test(username)) {
+        return res.status(400).json({ error: "Username can only contain letters, numbers, and underscores" });
+      }
+      
+      if (username.length < 3 || username.length > 32) {
+        return res.status(400).json({ error: "Username must be between 3 and 32 characters" });
+      }
       
       // Check if username exists
       const existing = await storage.getUserByUsername(username);
@@ -262,6 +277,23 @@ export async function registerRoutes(
   // =====================
   // USER ROUTES
   // =====================
+
+  app.get("/api/users/:userId", requireAuth, async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const targetUser = await storage.getUser(userId);
+      
+      if (!targetUser) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      
+      const { password: _, ...safeUser } = targetUser;
+      res.json(safeUser);
+    } catch (error) {
+      console.error("Get user error:", error);
+      res.status(500).json({ error: "Failed to get user" });
+    }
+  });
 
   app.patch("/api/users/me", requireAuth, async (req, res) => {
     try {
@@ -627,6 +659,17 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Update friend error:", error);
       res.status(500).json({ error: "Failed to update friend" });
+    }
+  });
+
+  app.delete("/api/friends/:id", requireAuth, async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.deleteFriend(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Delete friend error:", error);
+      res.status(500).json({ error: "Failed to delete friend" });
     }
   });
 

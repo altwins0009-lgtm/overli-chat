@@ -3,8 +3,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Crown, Sparkles, Shield } from "lucide-react";
+import { Crown, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { UserProfilePopover } from "./user-profile-popover";
 import type { ServerMember, User, Role } from "@shared/schema";
 
 interface MemberWithUser extends ServerMember {
@@ -119,48 +120,52 @@ function MemberItem({
   const status = user.status as keyof typeof statusColors || "offline";
 
   return (
-    <Button
-      variant="ghost"
-      className={cn(
-        "w-full justify-start h-11 px-2 gap-3",
-        isOffline && "opacity-50"
-      )}
-      onClick={onClick}
-      data-testid={`member-${user.id}`}
+    <UserProfilePopover 
+      userId={user.id} 
+      onMessage={onClick}
     >
-      <div className="relative flex-shrink-0">
-        <Avatar className="w-8 h-8">
-          <AvatarImage src={user.avatarUrl || undefined} />
-          <AvatarFallback className="text-xs">
-            {displayName.slice(0, 2).toUpperCase()}
-          </AvatarFallback>
-        </Avatar>
-        <div 
-          className={cn(
-            "absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-sidebar",
-            statusColors[status]
-          )}
-        />
-      </div>
-      
-      <div className="flex-1 min-w-0 text-left">
-        <div className="flex items-center gap-1">
-          <span className="truncate text-sm font-medium">
-            {displayName}
-          </span>
-          {user.isOwner && (
-            <Crown className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
-          )}
-          {user.hasNitro && (
-            <Sparkles className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
+      <Button
+        variant="ghost"
+        className={cn(
+          "w-full justify-start h-11 px-2 gap-3",
+          isOffline && "opacity-50"
+        )}
+        data-testid={`member-${user.id}`}
+      >
+        <div className="relative flex-shrink-0">
+          <Avatar className="w-8 h-8">
+            <AvatarImage src={user.avatarUrl || undefined} />
+            <AvatarFallback className="text-xs">
+              {displayName.slice(0, 2).toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+          <div 
+            className={cn(
+              "absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-sidebar",
+              statusColors[status]
+            )}
+          />
+        </div>
+        
+        <div className="flex-1 min-w-0 text-left">
+          <div className="flex items-center gap-1">
+            <span className="truncate text-sm font-medium">
+              {displayName}
+            </span>
+            {user.isOwner && (
+              <Crown className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
+            )}
+            {user.hasNitro && (
+              <Sparkles className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
+            )}
+          </div>
+          {user.customStatus && (
+            <p className="text-xs text-muted-foreground truncate">
+              {user.customStatus}
+            </p>
           )}
         </div>
-        {user.customStatus && (
-          <p className="text-xs text-muted-foreground truncate">
-            {user.customStatus}
-          </p>
-        )}
-      </div>
-    </Button>
+      </Button>
+    </UserProfilePopover>
   );
 }

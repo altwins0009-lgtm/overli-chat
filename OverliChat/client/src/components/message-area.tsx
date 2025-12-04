@@ -44,6 +44,7 @@ export function MessageArea({ channel, dmUser, isDM = false }: MessageAreaProps)
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [typingUsers, setTypingUsers] = useState<string[]>([]);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const typingTimeoutRef = useRef<NodeJS.Timeout>();
 
@@ -99,12 +100,14 @@ export function MessageArea({ channel, dmUser, isDM = false }: MessageAreaProps)
     };
   }, [subscribe, channelId, dmId, isDM, user?.id]);
 
-  // Auto-scroll to bottom on new messages
+  // Auto-scroll to bottom on new messages or channel change
+  const scrollToBottom = useCallback(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, []);
+
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages]);
+    scrollToBottom();
+  }, [messages, channelId, dmId, scrollToBottom]);
 
   const handleTyping = useCallback(() => {
     if (channelId) {
@@ -258,6 +261,7 @@ export function MessageArea({ channel, dmUser, isDM = false }: MessageAreaProps)
                 </div>
               </div>
             ))}
+            <div ref={messagesEndRef} />
           </div>
         )}
       </ScrollArea>
@@ -273,7 +277,11 @@ export function MessageArea({ channel, dmUser, isDM = false }: MessageAreaProps)
           <span>
             {typingUsers.length === 1 
               ? `${typingUsers[0]} is typing...`
-              : `${typingUsers.slice(0, -1).join(", ")} and ${typingUsers.slice(-1)} are typing...`
+              : typingUsers.length === 2
+              ? `${typingUsers[0]} and ${typingUsers[1]} are typing...`
+              : typingUsers.length === 3
+              ? `${typingUsers[0]}, ${typingUsers[1]}, and ${typingUsers[2]} are typing...`
+              : "A lot of people are typing..."
             }
           </span>
         </div>
