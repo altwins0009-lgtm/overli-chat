@@ -1,0 +1,147 @@
+✅ What Is Discord Nitro?
+
+Discord Nitro is a paid subscription that unlocks extra features for your Discord account.
+Think of it as a “premium upgrade” that boosts:
+
+Appearance
+
+File uploads
+
+Server features
+
+Video quality
+…and more.
+
+There are currently two main versions:
+
+Nitro Basic
+
+Nitro
+
+🟦 Nitro Basic Features (Cheaper Tier)
+
+Nitro Basic gives you:
+
+50 MB file upload limit
+
+Custom emojis anywhere
+
+Custom stickers
+
+Color profile / banner
+
+Nitro badge
+
+This tier is mostly cosmetic + small upgrades.
+
+🟩 Nitro (Full Tier) Features
+
+Nitro (the full version) includes all Basic features plus:
+
+500 MB file upload limit
+
+Two Server Boosts (helps enhance server features)
+
+1080p 60fps streaming quality
+
+Animated profile picture
+
+Longer messages
+
+More personalization options
+
+Higher number of servers you can join
+
+Bigger global emoji/sticker usage
+
+🟣 Server Boosting (Part of Nitro)
+
+Boosts improve specific servers. Upgrades include:
+
+More emoji slots
+
+Better audio quality
+
+Server banner
+
+Vanity URL (at level 3)
+
+Higher upload limits (for everyone in the server)
+
+Boosts are like applying power-ups to a server.
+
+⚙️ How Discord Nitro Works (Backend Concept)
+
+Here’s what actually happens behind the scenes:
+
+1. Subscription on your account
+
+When you subscribe:
+
+Discord adds special flags to your account (e.g., has_nitro = true).
+
+Your client unlocks extra UI elements (animated profile, emojis, banners).
+
+2. Permissions & Feature Checks
+
+Every time you:
+
+Upload a file
+
+Send an emoji
+
+Stream
+
+Edit your profile
+
+Discord checks whether your account has Nitro permissions.
+
+If yes → higher limits/features enabled
+If no → standard limits enforced
+
+3. CDN & File Upload Changes
+
+Nitro users get:
+
+Higher upload limits
+
+Some priority routing
+
+This is why Nitro accounts can send larger images/videos.
+
+4. Client Cosmetics
+
+Your client unlocks:
+
+Animated banners/PFPs
+
+Custom profiles per server
+
+More stickers/emojis
+These are just visual flags read by Discord’s UI.
+
+5. Server Boosts as Consumables
+
+Boosts you receive from Nitro:
+
+Are stored on your account
+
+Can be assigned to any server
+
+Apply server-wide upgrades instantly
+
+🎯 In Short
+
+Discord Nitro = an account upgrade.
+
+It works by:
+
+Adding special permissions to your account
+
+Unlocking cosmetic features
+
+Increasing upload/streaming limits
+
+Giving you Boosts that upgrade servers
+
+Enhancing the quality of calls and video streams

@@ -1,0 +1,163 @@
+✅ 1. Full Administrative Control
+
+The server owner is the ultimate authority in a Discord server. Their powers include:
+
+Changing server name and region (region mostly auto now)
+
+Changing server icon
+
+Changing server banner
+
+Deleting the server permanently
+
+Transferring ownership to another member
+
+Essentially, the server owner can control everything in the server.
+
+✅ 2. Roles & Permissions
+
+The server owner can:
+
+Create, edit, or delete roles
+
+Assign roles to members
+
+Set permissions for roles and channels
+
+Permissions can control things like:
+
+Kicking/banning members
+
+Managing messages
+
+Creating channels
+
+Managing server settings
+
+Using external apps and integrations
+
+Roles let the server owner delegate responsibilities to moderators and admins.
+
+✅ 3. Channel Management
+
+Server owners can manage all channels:
+
+Create text, voice, and stage channels
+
+Delete channels
+
+Edit channel names and topics
+
+Set per-channel permissions (override default role permissions)
+
+Organize channels into categories
+
+For example, a channel can be made visible only to a VIP role.
+
+✅ 4. Server Boosting & Features
+
+While server boosts come from users with Nitro, the server owner can:
+
+Enable server features unlocked by boosts:
+
+Higher audio quality in voice channels
+
+More emoji slots
+
+Animated server icon
+
+Vanity URL at level 3
+
+Decide how boosts are displayed and recognized in the server
+
+✅ 5. Member Management
+
+The server owner can:
+
+Kick members (temporary removal)
+
+Ban members (permanent removal)
+
+Assign or remove roles
+
+Mute/deafen members in voice channels
+
+Set verification levels to prevent spam
+
+Control who can join or invite new members
+
+Essentially, they control who stays and who can do what.
+
+✅ 6. Integrations & Bots
+
+Server owners can:
+
+Add bots for moderation, music, games, or utilities
+
+Configure webhooks for automated notifications (e.g., from Twitter or Roblox)
+
+Set up app integrations (Twitch, YouTube, Patreon)
+
+Enable moderation tools (auto-moderation, filtering links/spam)
+
+Bots often handle routine tasks, leaving the owner to focus on big decisions.
+
+✅ 7. Community Tools
+
+For public servers or growing communities, the server owner can:
+
+Set rules and guidelines via pinned messages or system channels
+
+Create announcement channels
+
+Enable welcome messages and verification gates
+
+Assign moderators or trusted roles to manage specific tasks
+
+✅ 8. Audit Logs
+
+Discord keeps detailed logs of actions like:
+
+Who deleted messages
+
+Who banned/kicked members
+
+Role changes
+
+Channel edits
+
+Only owners/admins can view audit logs
+
+This helps track server activity and spot bad actors
+
+✅ 9. Personal Customization
+
+The owner can personalize the server for branding or community identity:
+
+Custom emojis and stickers
+
+Server banners, icons, and splash images
+
+Vanity URLs (Level 3 server boost required)
+
+Featured channels for events or guides
+
+✅ In Short
+
+A Discord server owner has ultimate control over:
+
+Server settings and visuals (name, icon, banner)
+
+Roles and permissions (who can do what)
+
+Channels (create, delete, restrict)
+
+Members (kick, ban, mute)
+
+Bots and integrations
+
+Audit logs and moderation tools
+
+Community branding and perks
+
+They can also delegate most tasks to trusted moderators via roles but can always override anyone.

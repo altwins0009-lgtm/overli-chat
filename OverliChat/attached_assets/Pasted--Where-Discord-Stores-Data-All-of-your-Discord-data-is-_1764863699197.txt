@@ -1,0 +1,127 @@
+✅ Where Discord Stores Data
+
+All of your Discord data is stored on Discord’s servers, in a combination of:
+
+Databases – for structured data like:
+
+Account info (username, email, password hash)
+
+Roles, permissions, server memberships
+
+Friends lists and DMs
+
+Message metadata
+
+Content Delivery Network (CDN) – for media like:
+
+Profile pictures (PFPs)
+
+Server icons
+
+Emojis
+
+Stickers
+
+Uploaded files
+
+Cache on your client – temporary storage for faster loading:
+
+Recent messages
+
+Recently opened servers/channels
+
+Profile pictures, avatars, and emojis for offline viewing
+
+✅ How Different Data Types Are Saved
+1. Profile Picture (PFP) / Server Icons
+
+Uploaded images are sent to Discord’s CDN.
+
+Each image is stored with a unique URL that your client requests when needed.
+
+Changing your PFP replaces the old file with the new one on the CDN.
+
+Discord also caches images on your device for faster loading.
+
+2. Server Roles and Permissions
+
+Roles are saved in Discord’s database, associated with:
+
+The server (guild ID)
+
+Role ID
+
+Permissions bitfield (a numeric representation of allowed actions)
+
+Each user’s assigned roles are stored in a membership table.
+
+When you change a role, the database updates immediately.
+
+Clients fetch these permissions in real-time whenever you join a server or channel.
+
+3. Messages (Text/DM)
+
+Messages are stored in Discord’s databases.
+
+Each message has:
+
+Author ID
+
+Channel ID
+
+Timestamp
+
+Content
+
+Attachments (files stored in CDN)
+
+When you delete a message, Discord removes it from the database and the CDN if it has attachments.
+
+4. Files & Media
+
+Files uploaded in chats (images, videos, documents) are stored on CDNs, separate from the database.
+
+The database stores pointers/URLs to these files.
+
+This allows efficient delivery and caching worldwide.
+
+5. Settings & Personalization
+
+Discord stores:
+
+Theme (dark/light)
+
+Notification settings
+
+Muted channels/users
+
+Friend lists
+
+Nitro perks and boosts
+
+All of these are saved in user profile tables in the database and retrieved whenever you log in.
+
+✅ How Discord Keeps It Synced
+
+Discord clients communicate with servers using REST APIs for updates (e.g., changing PFP) and WebSockets for real-time updates (e.g., new messages, role changes).
+
+This ensures that:
+
+Everyone sees changes immediately.
+
+Your data is consistent across devices.
+
+✅ Security & Privacy
+
+Passwords are hashed (not stored in plain text).
+
+Images/files are encrypted in transit.
+
+DMs are encrypted in transit, but not end-to-end encrypted.
+
+Servers’ role data and permissions are protected by Discord’s backend — only the server owner/admin can make changes.
+
+✅ In Short
+
+Discord stores your data in databases (structured info like roles, messages, and user settings) and CDNs (media like avatars, emojis, icons).
+Everything is synced in real-time via WebSockets and REST APIs, cached locally for performance, and secured in transit.

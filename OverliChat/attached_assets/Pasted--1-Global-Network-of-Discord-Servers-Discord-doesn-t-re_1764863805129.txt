@@ -1,0 +1,122 @@
+✅ 1. Global Network of Discord Servers
+
+Discord doesn’t rely on peer-to-peer connections. Instead:
+
+Every message goes through Discord’s central infrastructure.
+
+Discord has data centers/servers worldwide (US, Europe, Asia, etc.).
+
+When you send a message, your client connects to the nearest Discord gateway (via WebSocket).
+
+The gateway routes your message to the correct channel or DM, wherever the recipient is located.
+
+Example:
+You in the US send a DM to your friend in England. Your message goes:
+
+Your Client → Local Discord Gateway → Discord Main Server → Recipient’s Client in England
+
+
+The recipient sees it instantly because Discord pushes it via WebSocket.
+
+✅ 2. Persistent WebSocket Connection
+
+Each client maintains a persistent WebSocket connection with Discord.
+
+This is key for live messaging:
+
+New messages
+
+Typing indicators
+
+Message edits/deletes
+
+Reactions
+
+WebSockets allow real-time push, so the server doesn’t have to wait for the client to poll for updates.
+
+Why it works globally:
+WebSockets are fast, and Discord’s servers are geographically distributed. Latency is minimized by connecting clients to the closest server.
+
+✅ 3. Message Flow for a Server Message
+
+You type a message in a channel on a random server.
+
+Client sends it to the server via REST API.
+
+Discord saves it in the database + CDN (if attachments).
+
+Discord server sends a MESSAGE_CREATE WebSocket event to:
+
+Everyone currently online in that channel
+
+Their respective regional servers
+
+All clients receive it almost simultaneously.
+
+✅ 4. Message Flow for a DM
+
+DMs work similarly:
+
+Your DM goes to Discord’s main database.
+
+Discord finds the recipient’s client (online/offline).
+
+If online → WebSocket push immediately.
+
+If offline → stored in database; delivered when they come online.
+
+Attachments go via CDN, asynchronously.
+
+This ensures instant delivery or eventual delivery.
+
+✅ 5. Handling Multiple Users & Channels
+
+Discord uses channel IDs and user IDs to direct messages.
+
+Each message event has metadata:
+
+Channel ID
+
+Author ID
+
+Timestamp
+
+Guild ID (if in server)
+
+Clients filter events relevant to them. If a message is in a channel you aren’t in, your client ignores it.
+
+✅ 6. Real-Time Features
+
+Typing indicators: TYPING_START WebSocket event
+
+Reactions: MESSAGE_REACTION_ADD event
+
+Edits/deletes: MESSAGE_UPDATE and MESSAGE_DELETE events
+
+All of these events are sent in real-time to everyone who should see them.
+
+✅ 7. Scaling Across the Globe
+
+Discord uses sharding:
+
+Each shard handles a subset of servers/users.
+
+Helps distribute load for millions of simultaneous users.
+
+Messages are queued and routed efficiently so even servers with thousands of members don’t lag.
+
+Regional servers reduce latency for cross-continent messaging.
+
+✅ Summary
+
+Your client sends the message to the nearest Discord gateway/server.
+
+Discord stores it in the database and CDN (for files).
+
+A WebSocket push event is sent to all relevant clients.
+
+Your friend, anywhere in the world, receives it instantly if online.
+
+Offline users get the message when they connect.
+
+All of this works across servers, DMs, and channels simultaneously.

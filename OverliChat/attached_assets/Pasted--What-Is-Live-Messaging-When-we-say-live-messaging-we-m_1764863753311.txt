@@ -1,0 +1,102 @@
+✅ What Is “Live Messaging”?
+
+When we say live messaging, we mean:
+
+Messages appearing in real time without needing to refresh
+
+Typing indicators
+
+Reactions, edits, or deletions updating instantly
+
+Discord achieves this using a combination of WebSockets, REST API, and local caching.
+
+✅ Step 1: Sending a Message
+
+You type a message in a channel.
+
+Your client sends the message to Discord’s servers via the REST API:
+
+Endpoint: POST /channels/{channel_id}/messages
+
+Payload includes:
+
+Channel ID
+
+Author ID (your user ID)
+
+Message content
+
+Attachments or embeds (optional)
+
+The server validates:
+
+Permissions (can you post here?)
+
+Content filters (spam, banned words)
+
+Attachments (file type, size, Nitro limits)
+
+Discord stores the message in the database and any attachments in the CDN.
+
+✅ Step 2: Real-Time Delivery
+
+After the message is stored:
+
+Discord sends a WebSocket event (MESSAGE_CREATE) to all clients in that channel.
+
+WebSocket = a persistent TCP connection between your client and Discord server
+
+Allows real-time push updates
+
+All clients receive the event almost instantly:
+
+New message appears
+
+Any reactions, edits, or deletions are synced in real-time
+
+This is why messages appear “live” without refreshing.
+
+✅ Step 3: Message Updates
+
+Other live features also use WebSocket events:
+
+Event	Description
+MESSAGE_UPDATE	Message edited
+MESSAGE_DELETE	Message deleted
+TYPING_START	Typing indicator appears
+MESSAGE_REACTION_ADD	Emoji reaction added
+MESSAGE_REACTION_REMOVE	Reaction removed
+
+Your client reacts to these events and updates the UI immediately.
+
+✅ Step 4: Local Caching
+
+To reduce server load and improve speed:
+
+Discord caches messages locally on your device
+
+Recent messages, emojis, and attachments are saved temporarily
+
+This allows fast scrolling, offline viewing, and instant typing indicators
+
+✅ Step 5: Attachments & Media
+
+Media files (images, videos) are stored on a CDN
+
+Message payload contains the URL to the file
+
+Clients fetch the file from the CDN asynchronously, so messages show immediately even if the file is still downloading
+
+✅ Summary: How Discord Live Messaging Works
+
+Message sent via REST API
+
+Server validates and stores the message
+
+WebSocket event pushes the message to all clients in the channel
+
+Clients update UI instantly, including typing, edits, reactions
+
+Attachments fetched from CDN separately, asynchronously
+
+Local cache ensures smooth scrolling and offline access

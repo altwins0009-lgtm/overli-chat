@@ -1,0 +1,125 @@
+✅ What Are Discord DMs?
+
+Discord DMs are private, person-to-person or small-group messages that happen outside of servers.
+They’re for personal conversations, quick chats, file sharing, and calling.
+
+DMs come in two forms:
+
+Private DM — between you and one other person
+
+Group DM — up to 10 people, not tied to any server
+
+✅ How Discord DMs Work (Simple Explanation)
+1. Direct Communication Between Users
+
+When you DM someone:
+
+They don’t need to share a server (depending on their privacy settings).
+
+Messages stay between you and them.
+
+Only you two can see what’s sent.
+
+2. They Use the Same Infrastructure as Servers
+
+Even though DMs feel “direct,” they still go through Discord’s servers.
+
+Steps (simplified):
+
+You send a message → it goes to Discord.
+
+Discord stores and delivers it.
+
+The recipient receives a real-time update via WebSocket.
+
+Message appears instantly.
+
+DMs are not peer-to-peer, meaning your IP address is never exposed.
+
+3. Privacy Settings Control Your Ability to DM Others
+
+Discord lets users control:
+
+Who can DM them
+
+Whether DMs from server members are allowed
+
+Whether spam is filtered
+
+If someone’s DMs are closed, they may need to:
+
+Add you as a friend
+
+Share a server with you
+
+Enable DMs from server members
+
+4. Encryption & Security
+
+DMs are encrypted in transit.
+
+BUT they are not end-to-end encrypted → Discord can technically access them.
+
+This is important to know if privacy matters.
+
+5. Typing, read states, and online status
+
+Discord sends real-time indicators via WebSockets:
+
+“User is typing…”
+
+Status (online, idle, DND)
+
+When they’re in a call
+
+When they’re playing a game
+
+Similar to other messaging apps.
+
+6. Calls in DMs
+
+You can start:
+
+Voice calls
+
+Video calls
+
+Screen sharing
+
+Call traffic uses:
+
+Encrypted UDP packets
+
+Discord’s voice servers (not peer-to-peer)
+
+This protects your IP address.
+
+7. Group DMs
+
+Group DMs:
+
+Support up to 10 users
+
+Don’t require a server
+
+Have their own settings and call features
+
+Support bots only via webhooks (rarely used)
+
+They’re like mini-servers without channels.
+
+🎯 In Short
+
+Discord DMs:
+
+Are private and separate from servers
+
+Use Discord’s central servers
+
+Are encrypted during transport
+
+Support files, calls, video, screen share
+
+Respect privacy settings
+
+Work in real-time via WebSockets

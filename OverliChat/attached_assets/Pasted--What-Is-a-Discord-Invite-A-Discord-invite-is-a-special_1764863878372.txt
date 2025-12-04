@@ -1,0 +1,127 @@
+✅ What Is a Discord Invite?
+
+A Discord invite is a special link that allows someone to join a Discord server or a group DM.
+
+Invites can be temporary or permanent.
+
+They can be limited by the number of uses or time before expiration.
+
+Essentially, an invite is a “key” to a server or group chat.
+
+✅ Types of Invites
+
+Permanent Invite
+
+Never expires unless manually revoked.
+
+Can be used unlimited times (or until max uses are reached).
+
+Temporary Invite
+
+Can expire after a certain time (e.g., 24 hours).
+
+Can limit the number of uses (e.g., 5 people).
+
+Instant/Vanity URL
+
+Some servers with Level 3 boosts can have a custom invite URL like discord.gg/MyServer.
+
+✅ How Discord Invites Work (Step by Step)
+1. Generating an Invite
+
+A server member with proper permissions clicks “Invite People”.
+
+Discord generates a unique invite code linked to that server/channel.
+Example: discord.gg/abc123
+
+Each invite has metadata stored on Discord’s servers, such as:
+
+Server ID
+
+Channel ID
+
+Creator ID
+
+Expiration time
+
+Max number of uses
+
+2. Sharing the Invite
+
+You can copy the link and share it anywhere (DMs, social media, websites).
+
+The link contains the invite code, which acts as a key for joining the server.
+
+3. Joining via Invite
+
+When someone clicks the invite:
+
+Discord client sends the invite code to the Discord server.
+
+Discord verifies:
+
+Is the invite still valid?
+
+Has it expired or exceeded max uses?
+
+Does the server allow this user (e.g., not banned)?
+
+If valid:
+
+Discord adds the user to the server
+
+Assigns default role (everyone role)
+
+Sends a welcome message (if configured)
+
+If invalid:
+
+Discord shows an error: “Invite expired” or “Invalid invite.”
+
+4. Temporary Membership (Optional)
+
+If a server sets the “grant temporary membership” option for an invite:
+
+Users lose access when they disconnect unless given a permanent role.
+
+5. Revoking an Invite
+
+Server admins/owners can:
+
+Delete an invite
+
+Set expiration or max uses
+
+Once revoked, the link no longer works.
+
+✅ Technical Notes
+
+Invites are just codes pointing to a server/channel stored in Discord’s database.
+
+When used, Discord checks the code, validates it, and updates the membership table for the server.
+
+Invites can also be tracked:
+
+Who created the invite
+
+How many times it was used
+
+Which users joined via that invite
+
+✅ In Short
+
+Invite = a link/code to let someone join a server or DM.
+
+Created by someone with permission.
+
+Stored in Discord’s database with metadata (server, channel, creator, limits).
+
+When clicked:
+
+Discord checks validity
+
+Adds the user to the server
+
+Assigns default roles
+
+Can be temporary or permanent, revocable, and trackable.

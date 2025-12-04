@@ -1,0 +1,167 @@
+✅ 1. Roles of the Discord Moderation Team
+
+Discord moderation happens at two levels:
+
+Server-Level Moderation
+
+Managed by server owners and admins
+
+Can:
+
+Kick or ban users from that server
+
+Delete messages or channels
+
+Assign roles with restricted permissions
+
+These actions affect only the server, not Discord globally
+
+Platform-Level (Global) Moderation
+
+Managed by Discord Trust & Safety Team
+
+Handles:
+
+IP bans or global account suspensions
+
+Account deletions for TOS violations
+
+Handling reports of harassment, illegal content, spam, etc.
+
+These actions affect the entire Discord platform, not just a single server
+
+✅ 2. Reporting a User or Message
+
+When a user reports content:
+
+The report is sent to Discord’s Trust & Safety team.
+
+Reports typically include:
+
+User ID
+
+Message ID or content
+
+Server ID (if applicable)
+
+Evidence/screenshots (optional)
+
+Discord evaluates the report according to:
+
+Terms of Service (TOS)
+
+Community Guidelines
+
+Severity of violation (spam, harassment, NSFW content, illegal material)
+
+✅ 3. Message Removal
+
+Messages can be removed by:
+
+Server mods/admins – delete messages in their server
+
+Bots – automated moderation for profanity, spam, links
+
+Discord Trust & Safety team – remove messages that violate platform rules
+
+Technical Notes:
+
+Messages are deleted from Discord’s databases
+
+Attachments/files are removed from the CDN if needed
+
+Deletion is propagated to all connected clients via WebSocket events
+
+✅ 4. Banning a User
+
+There are two types:
+
+A. Server Ban
+
+Done by server admin or owner
+
+Blocks a user from accessing that server
+
+Stored in server’s membership table with a ban flag
+
+Can be temporary or permanent
+
+B. Global (IP/Account) Ban
+
+Done by Discord Trust & Safety team
+
+Blocks user account from the entire Discord platform
+
+For serious violations (harassment, illegal content, spam networks)
+
+Technical implementation:
+
+User account is disabled or flagged in database
+
+IP may be banned temporarily to prevent account recreation
+
+Device fingerprints can also be used to prevent evasion
+
+Discord does not publicly disclose the full technical methods for privacy/security reasons.
+
+✅ 5. Automated Moderation
+
+Discord also uses automation to reduce abuse:
+
+Spam filters
+
+Scam/phishing detection
+
+Image/content scanning for explicit content
+
+Bot activity monitoring
+
+When automated systems detect violations:
+
+Messages may be quarantined or deleted
+
+Users may receive warnings or temporary blocks
+
+Escalated cases go to human moderators
+
+✅ 6. Trust & Safety Workflow
+
+User reports a message/account
+
+Automated systems may flag content first
+
+Human moderators review the evidence
+
+Action is taken:
+
+Delete content
+
+Warn, suspend, or ban the user
+
+Escalate serious cases to legal teams (if illegal content)
+
+Logs are stored for auditing and potential appeals
+
+✅ 7. Audit Logs
+
+Server-level moderation actions are logged:
+
+Who banned/kicked a user
+
+Who deleted messages
+
+Role changes
+
+Audit logs help maintain transparency and accountability
+
+Only visible to server admins or owners
+
+✅ 8. Summary
+
+Server-level moderation: Kick, ban, mute, delete messages, assign roles
+
+Platform-level moderation: Account suspensions, IP bans, content removal, legal escalations
+
+Reports go to the Trust & Safety team, reviewed by humans, sometimes assisted by automated systems
+
+Real-time enforcement happens via databases, WebSockets, and CDNs for message/file removal

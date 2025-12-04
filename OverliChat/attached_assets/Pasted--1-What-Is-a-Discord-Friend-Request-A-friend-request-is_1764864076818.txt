@@ -1,0 +1,132 @@
+✅ 1. What Is a Discord Friend Request?
+
+A friend request is a special connection between two accounts that allows:
+
+Direct messaging (DMs) without sharing a server
+
+Voice/video calls
+
+Seeing online status
+
+Mutual friends visibility
+
+Friend requests must be accepted before the connection is established.
+
+✅ 2. How to Send a Friend Request
+
+There are a few ways:
+
+By Username + Tag
+
+Format: Username#1234
+
+Discord uses the username and discriminator (#1234) to identify the account.
+
+From Mutual Server
+
+Click a user → “Add Friend”
+
+Discord can find the user via shared servers
+
+From Mutual Friends
+
+You can add friends of friends directly
+
+Friend Invite Links (rare, used for certain integrations or mobile apps)
+
+✅ 3. How a Friend Request Works (Behind the Scenes)
+Step 1: Sending
+
+Your client sends a friend request API call:
+
+POST /users/@me/relationships
+Payload: { "username": "Name", "discriminator": "1234" }
+
+
+Discord checks:
+
+Is the target user valid?
+
+Are there mutual restrictions (blocked, privacy settings)?
+
+If valid, Discord stores a pending request in the database.
+
+Step 2: Delivery
+
+Discord sends a real-time WebSocket event to the recipient:
+
+Event: RELATIONSHIP_ADD (type: pending)
+
+Shows up in their “Friend Requests” tab
+
+Recipient sees:
+
+Who sent the request
+
+Mutual servers/friends (if any)
+
+Step 3: Accepting or Declining
+
+Accept:
+
+Discord updates the database → adds each user to the friend list of the other
+
+WebSocket event sent to both clients → DMs enabled, online presence visible
+
+Decline / Ignore:
+
+Request is removed from the database
+
+Optionally, sender may see “Pending” until expiration
+
+✅ 4. Privacy and Settings
+
+Discord lets users control who can send friend requests:
+
+Everyone (default)
+
+Friends of Friends only
+
+No one
+
+Users can also:
+
+Block other users → prevents friend requests
+
+Remove friends → deletes the relationship from both sides
+
+✅ 5. Blocking and Removing Friends
+
+Blocking prevents all DMs and friend requests from that user
+
+Removing a friend:
+
+Deletes the relationship record
+
+Removes them from your friends list
+
+Optionally revokes any shared privileges (mutual servers unaffected)
+
+✅ 6. Technical Notes
+
+Friend requests are stored in Discord’s database as a relationship record with a “pending” status
+
+Accepting changes the status to friends
+
+All updates are pushed in real time via WebSockets
+
+Friend connections are platform-wide, independent of servers
+
+✅ 7. Summary
+
+Friend requests are invitations to connect two accounts.
+
+Sent via username/tag, mutual server, or mutual friend.
+
+Stored in Discord’s database as pending.
+
+Recipient gets a real-time notification (WebSocket).
+
+Accepting → updates database, enables DMs and online presence.
+
+Privacy settings can restrict who can send requests

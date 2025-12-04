@@ -1,0 +1,122 @@
+✅ Discord Voice Overview
+
+Discord voice lets users:
+
+Join voice channels
+
+Talk in real-time
+
+Share video and screens
+
+Stream games or media
+
+All voice communication is server-mediated (not peer-to-peer), meaning your audio goes to Discord servers, not directly to other users.
+
+✅ How Voice Channels Work (Conceptually)
+
+You join a voice channel in a server.
+
+Discord connects your client to a voice server associated with that channel.
+
+Your microphone audio is captured and sent in real-time.
+
+Other users in the channel receive your audio.
+
+Similarly, you receive audio streams from others.
+
+Key points:
+
+Audio is real-time, low-latency.
+
+Multiple users can talk simultaneously.
+
+You can also enable video and screen sharing in the same channel.
+
+✅ Audio Encoding
+
+Discord uses the Opus audio codec for:
+
+Low-latency, high-quality voice
+
+Efficient bandwidth usage
+Opus adapts to network conditions:
+
+Adjusts bitrate (from 6 kbps → 128 kbps)
+
+Optimizes audio quality based on connection stability
+
+Supports mono and stereo
+
+Voice data is compressed and encrypted before being sent to Discord’s servers.
+
+✅ Transport & Latency
+
+Discord uses UDP (User Datagram Protocol) for audio:
+
+UDP is faster than TCP and avoids packet retransmission delays.
+
+Audio packets are sent to regional voice servers to reduce latency.
+
+Discord’s servers mix and relay audio streams to all participants.
+
+This is why latency is typically low, even with many users.
+
+✅ Voice Server Architecture
+
+Each server (or “guild”) has a voice server per region.
+
+When you join a voice channel:
+
+Discord selects the closest voice server region.
+
+Your client establishes a secure WebRTC/UDP connection.
+
+Your audio is encoded in Opus → encrypted → sent to the voice server.
+
+The server relays your audio to other clients in real-time.
+
+✅ Audio Quality & Nitro Boosts
+
+Server Boosts affect voice channels:
+
+Level 1 server → 128 Kbps audio
+
+Level 2 server → 256 Kbps audio
+
+Level 3 server → 384 Kbps audio
+
+Higher bitrates = clearer sound, especially for music or large groups.
+
+✅ Noise Suppression & Echo Cancellation
+
+Discord applies audio processing to improve clarity:
+
+Noise suppression: removes background noise (Discord uses Krisp tech)
+
+Echo cancellation: avoids feedback from speakers
+
+Automatic gain control: keeps voice levels consistent
+
+✅ Video & Screen Sharing
+
+Video streams are sent over the same voice connection.
+
+Uses H.264 codec for video.
+
+Screen sharing is compressed and adaptive for smooth playback.
+
+Voice + video + screenshare are multiplexed through Discord servers.
+
+✅ Summary of How It Works
+
+User speaks → Discord client captures audio.
+
+Audio is encoded with Opus, encrypted, sent over UDP to voice server.
+
+Voice server relays audio to other participants.
+
+Optional enhancements: noise suppression, echo cancellation, auto-gain.
+
+Server boosts improve audio quality (higher bitrate).
+
+Video/screen sharing uses the same server pathway with H.264.

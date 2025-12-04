@@ -1,0 +1,90 @@
+✅ What Is a Server Boost?
+
+A Server Boost is a paid feature that improves a Discord server’s capabilities.
+Boosting is meant to enhance community experience, giving perks like better audio quality, more emojis, and visual upgrades.
+
+Who can boost: Any user with Discord Nitro or someone buying a standalone boost.
+
+Purpose: Makes a server “better” in ways everyone can enjoy, not just the booster.
+
+✅ Server Boost Levels
+
+Server Boosts accumulate and unlock server “levels”. Each level requires a certain number of boosts:
+
+Level	Boosts Required	Perks
+1	2	50 emoji slots, 128 Kbps audio, animated server icon
+2	15	100 emoji slots, 256 Kbps audio, custom server banner
+3	30	250 emoji slots, 384 Kbps audio, vanity URL, more perks
+
+Key point: The more boosts a server gets, the more features unlock for everyone in that server.
+
+✅ How Boosts Work (Behind the Scenes)
+1. Boost is tied to your account
+
+A boost is essentially a “consumable” linked to your Nitro account.
+
+You can assign it to a server for as long as you want (subscription-based; you need to keep Nitro active).
+
+2. Boosting adds flags and counters
+
+Discord tracks how many boosts each server has.
+
+It calculates server level based on the number of boosts.
+
+Each boost contributes to unlocking level perks.
+
+3. Perks are applied automatically
+
+When a server reaches a new level:
+
+Emoji slots increase
+
+Audio quality improves in voice channels
+
+Visual features unlock (banner, vanity URL)
+
+Boosters get recognition via badges
+
+Discord’s backend dynamically applies these perks to the server configuration.
+
+4. Boost expiration and maintenance
+
+Boosts are subscription-based: if a Nitro subscription expires, the boost is removed.
+
+If boosts drop below the required level for a server level, perks are automatically downgraded.
+
+5. Why boosting is popular
+
+Supports communities financially
+
+Improves server experience for everyone
+
+Gives personal recognition to boosters (badge + profile tag)
+
+✅ Example
+
+You boost a server (assign one of your Nitro boosts).
+
+Discord increments the server’s boost count.
+
+If the new total hits Level 1 (2 boosts), perks unlock:
+
+50 extra emoji slots
+
+128 Kbps audio quality
+
+Animated server icon
+
+If another user boosts, perks may increase if it reaches Level 2 (15 boosts), etc.
+
+🎯 In Short
+
+Boost = account-based consumable that improves a server.
+
+Boosts stack to unlock levels and perks.
+
+Server perks apply to all members, not just the booster.
+
+Boosts expire if Nitro is canceled.
+
+Boosters get recognition badges.

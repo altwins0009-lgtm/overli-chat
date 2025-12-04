@@ -1,0 +1,121 @@
+What Discord Is
+
+Discord is a communication platform designed for text, voice, and video conversations. It’s widely used by gamers, online communities, companies, classrooms, and friend groups.
+
+How Discord Works (Conceptually)
+1. Servers (Communities)
+
+A server is like a mini-community or hub.
+
+Anyone can create a server.
+
+Servers contain channels and roles.
+
+Servers can be:
+
+Public (open to anyone)
+
+Private (invite-only)
+
+2. Channels (Topics)
+
+Inside a server, there are channels for different types of communication:
+
+Text Channels
+
+Work like chatrooms.
+
+Used for messaging, file sharing, embeds, bots, etc.
+
+Voice Channels
+
+Join to talk in real-time.
+
+Support screen sharing and video.
+
+Stage Channels
+
+One-to-many broadcast style.
+
+Used for events and large discussions.
+
+3. Roles & Permissions
+
+Servers can assign roles to give certain users specific permissions, such as:
+
+Moderating the server
+
+Accessing specific channels
+
+Managing messages
+
+Using admin commands
+This setup lets servers scale from small groups to massive communities.
+
+4. Bots & Automation
+
+Discord supports bots that perform automated actions such as:
+
+Moderation (auto-ban, filtering)
+
+Music playback
+
+Logging
+
+Custom commands
+Bots interact through Discord’s API and receive/send data via gateway events (WebSocket).
+
+5. Communication Backend
+
+Discord uses a combination of:
+
+WebSockets (real-time updates, presence, message events)
+
+REST API (sending messages, managing servers/channels)
+
+Voice infrastructure (encrypted UDP for audio)
+
+CDN (content hosting like images and attachments)
+
+When you send a message:
+
+It goes to Discord’s servers.
+
+Discord distributes it to everyone in the channel in real time.
+
+Clients update via WebSocket events.
+
+6. Client Apps
+
+Discord runs on:
+
+Windows
+
+macOS
+
+Linux
+
+iOS / Android
+
+Web browsers
+All clients share the same functionality and communicate with the same backend via API + WebSocket.
+
+7. Security & Privacy Basics
+
+End-to-end encryption is not used; Discord decrypts messages server-side.
+
+Audio is encrypted in transit.
+
+Servers can restrict content via permissions and moderation bots.
+
+8. Nitro (Paid Features)
+
+Discord Nitro provides:
+
+Higher upload limits
+
+Better video quality
+
+Server boosts
+
+Custom profiles and animated emojis
